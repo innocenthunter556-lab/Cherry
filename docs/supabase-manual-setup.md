@@ -73,6 +73,24 @@ where id = (select id from auth.users where email = 'YOUR-ADMIN-EMAIL');
 Expected result: `1 row updated`. If it says `0 rows`, the user was created
 before the migrations — tell me and I'll give you the fix.
 
+## 5b. Seed the menu, packages & gallery
+
+SQL Editor → paste the **entire** contents of
+`supabase/migrations/0003_seed_data.sql` and run it. It inserts:
+
+- 10 menu categories and ~48 menu items with EN/TE/HI names and descriptions
+- 3 packages (Classic Veg Feast, Premium Veg Celebration, Grand Non-Veg
+  Spread) wired to menu items
+- 1 `business` site-settings row and 2 gallery rows (AI placeholder images,
+  marked representative)
+
+All prices are intentionally **NULL** (`price_confirmed = false`), so the site
+shows "Price on request" until you enter real prices in the admin dashboard.
+The script is idempotent — re-running it skips everything that already exists.
+
+Expected result: `Success. No rows returned` (or an insert count). If you see
+an error, stop and send me the exact text.
+
 ## 6. Verify
 
 - **Table Editor** shows 16 tables: profiles, site_settings, menu_categories,
