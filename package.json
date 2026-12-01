@@ -1,24 +1,36 @@
 {
-  "name": "sri-sai-boutique",
-  "private": true,
+  "name": "sri-chakra-caterers",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "create-admin": "node scripts/create-admin.mjs"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "three": "^0.170.0",
-    "lucide-react": "^0.383.0"
+    "@fontsource-variable/cormorant-garamond": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
+    "@fontsource-variable/noto-sans-telugu": "^5.3.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.76.1",
+    "framer-motion": "^12.34.0",
+    "next": "^15.5.29",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.0",
-    "@tailwindcss/vite": "^4.3.2",
-    "tailwindcss": "^4.3.2",
-    "vite": "^8.1.5"
-  },
-  "_notes": "Versions current as of writing (Tailwind v4.3.2, Vite v8.1.5) -- run `npm install` then `npm outdated` and update anything stale before deploying."
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0"
+  }
 }
