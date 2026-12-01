@@ -6,19 +6,25 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
+    "lucide-react": "^0.383.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "^0.170.0",
-    "lucide-react": "^0.383.0"
+    "three": "^0.170.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.0",
     "@tailwindcss/vite": "^4.3.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "jsdom": "^31.0.1",
     "tailwindcss": "^4.3.2",
-    "vite": "^8.1.5"
+    "vite": "^8.1.5",
+    "vitest": "^5.1.2"
   },
-  "_notes": "Versions current as of writing (Tailwind v4.3.2, Vite v8.1.5) -- run `npm install` then `npm outdated` and update anything stale before deploying."
+  "_notes": "@vitejs/plugin-react was bumped to ^5.2.0 because 4.x only declares support up to Vite 7 (Vite 8 here). Run `npm install` then `npm outdated` and update anything stale before deploying."
 }

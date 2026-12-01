@@ -1,52 +1,78 @@
 # Sri Sai Boutique
 
-Real, deployable Vite + React project -- scaffolded around the single-file
-component built and previewed earlier in chat. `src/App.jsx` is an exact,
-byte-for-byte copy of that verified file; nothing in the component itself
-was changed, only the project wrapper around it.
+Vite + React single-page storefront for Sri Sai Boutique (Kharmanghat,
+Telangana). No backend: browsing, cart, and wishlist run entirely in the
+browser, and every order/checkout action is a WhatsApp deep link to the
+boutique's real number.
 
-## Before you deploy
+## Layout
 
-This has NOT been run locally -- there was no network access available to
-`npm install` or build it. Run it locally first and fix anything that comes
-up before pushing to production:
+| Path              | What it is                                                |
+| ----------------- | --------------------------------------------------------- |
+| `App.jsx`         | The whole storefront: nav, home sections, collection / product / wishlist / track-order views, cart drawer, footer. |
+| `Hero3D.jsx`      | three.js hero animation (silk-ribbon waves + particles). Lazy-loaded from `App.jsx` so three.js stays out of the main bundle. |
+| `main.jsx`        | React entry point.                                        |
+| `index.css`       | `@import "tailwindcss";` (Tailwind v4, CSS-first — no config files). |
+| `index.html`      | Meta tags, favicon, Google Fonts `<link>`s.               |
+| `public/favicon.svg` | Gold "S" monogram on charcoal.                         |
+| `tests/`          | Vitest + Testing Library click-through suite (see below). |
+
+## Run it locally
 
 ```
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-Open the local URL it prints and click through every view (Home,
-Collections, a couple of products, Wishlist, Track Order) before deploying.
+Other scripts:
+
+```
+npm test           # Vitest (jsdom) — clicks through every view once
+npm run build      # production build → dist/
+npm run preview    # serve the production build locally
+```
+
+The test suite (`tests/app.test.jsx`) renders the real `App.jsx` in jsdom and
+walks the README checklist automatically: home → collection → product (size,
+add to cart, wishlist) → cart drawer (qty +/−, checkout message, remove) →
+wishlist page → track order (reference flows into the WhatsApp link) → back
+home, plus nav-link routing and the footer links. `three.js` is mocked there
+because jsdom has no WebGL; the hero is the one thing the tests can't cover,
+so glance at it in the browser after `npm run dev`.
 
 ## Deploy to Vercel
 
-**Option A -- Vercel CLI (fastest):**
+`vercel.json` pins the framework preset to Vite; build command and output
+directory are auto-detected (`vite build` → `dist`). `npm install` resolves
+cleanly — no `--legacy-peer-deps` needed.
+
+**Option A — Vercel CLI (fastest):**
 ```
 npm install -g vercel
 vercel
 ```
-Follow the prompts. Vercel auto-detects Vite (build command `vite build`,
-output directory `dist`) -- no extra config needed.
 
-**Option B -- GitHub + Vercel dashboard:**
-1. Push this folder to a new GitHub repo.
-2. On vercel.com: New Project -> import that repo.
+**Option B — GitHub + Vercel dashboard:**
+1. Push this repo to GitHub.
+2. On vercel.com: New Project → import the repo.
 3. Framework preset should auto-detect as Vite. Deploy.
 
-Either way, you'll get a live `.vercel.app` URL immediately, plus the option
-to attach a custom domain afterward in the Vercel dashboard.
+Either way you get a live `.vercel.app` URL immediately; attach a custom domain
+afterward in the Vercel dashboard.
 
 ## Stack
 
 - Vite 8 + React 18
-- Tailwind CSS v4 (CSS-first config -- no `tailwind.config.js`/`postcss.config.js`;
-  see `vite.config.js` and `src/index.css`)
-- three.js (hero animation) + lucide-react (icons)
+- Tailwind CSS v4 (CSS-first config — no `tailwind.config.js` /
+  `postcss.config.js`; see `vite.config.js` and `index.css`)
+- three.js (hero animation, lazy-loaded) + lucide-react (icons)
+- Vitest + @testing-library/react + jsdom (tests only; not shipped)
+
+`@vitejs/plugin-react` is pinned to `^5.2.0` because 4.x only declares support
+up to Vite 7. Run `npm outdated` periodically and bump what's stale.
 
 ## What's NOT included
 
-No backend, no database, no login -- this was a deliberate design choice
-throughout the project. Ordering happens via WhatsApp deep links to the
-real boutique number. If that ever needs to change, that's new scope, not
-a bug in this scaffold.
+No backend, no database, no login — this was a deliberate design choice
+throughout the project. Ordering happens via WhatsApp deep links to the real
+boutique number. If that ever needs to change, that's new scope, not a bug.
