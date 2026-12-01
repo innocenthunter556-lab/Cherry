@@ -24,7 +24,7 @@ export const bookingSchema = z.object({
   phone: z.string().regex(phoneRegex, "Invalid phone number"),
   email: z.string().email().optional().or(z.literal("")),
   requirements: z.string().max(2000).optional().or(z.literal("")),
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  website: z.string().max(200).optional().or(z.literal("")), // honeypot — accepted here, silently dropped in the route
 });
 
 export type BookingInput = z.infer<typeof bookingSchema>;
@@ -34,7 +34,7 @@ export const contactSchema = z.object({
   phone: z.string().regex(phoneRegex, "Invalid phone number"),
   email: z.string().email().optional().or(z.literal("")),
   message: z.string().min(10).max(2000),
-  website: z.string().max(0).optional().or(z.literal("")),
+  website: z.string().max(200).optional().or(z.literal("")),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
