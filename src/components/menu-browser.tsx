@@ -104,18 +104,29 @@ export function MenuBrowser({
                 {list.map((item) => (
                   <Reveal key={item.id} y={14}>
                     <article className="group flex items-start justify-between gap-4 border-b border-dashed border-gold/30 pb-5">
-                      <div>
-                        <h3 className="font-[family-name:var(--font-display)] text-xl text-ink transition-colors group-hover:text-forest">
-                          {pick(item.name, lang)}
-                          {item.dietary === "veg" ? (
-                            <DietMark veg />
-                          ) : item.dietary === "non_veg" ? (
-                            <DietMark />
-                          ) : null}
-                        </h3>
-                        {pick(item.description, lang) && (
-                          <p className="mt-1 text-sm text-ink/60">{pick(item.description, lang)}</p>
-                        )}
+                      <div className="flex min-w-0 items-start gap-4">
+                        {item.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={item.image_url}
+                            alt={pick(item.image_alt, lang) || pick(item.name, lang)}
+                            loading="lazy"
+                            className="mt-1 size-16 shrink-0 rounded-xl border border-gold/25 object-cover shadow-sm transition-transform duration-300 group-hover:scale-[1.04] sm:size-20"
+                          />
+                        ) : null}
+                        <div className="min-w-0">
+                          <h3 className="font-[family-name:var(--font-display)] text-xl text-ink transition-colors group-hover:text-forest">
+                            {pick(item.name, lang)}
+                            {item.dietary === "veg" ? (
+                              <DietMark veg />
+                            ) : item.dietary === "non_veg" ? (
+                              <DietMark />
+                            ) : null}
+                          </h3>
+                          {pick(item.description, lang) && (
+                            <p className="mt-1 text-sm text-ink/60">{pick(item.description, lang)}</p>
+                          )}
+                        </div>
                       </div>
                       <div className="shrink-0 text-right">
                         {item.price_confirmed && item.price !== null ? (
